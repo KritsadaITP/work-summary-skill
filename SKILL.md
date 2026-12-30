@@ -56,6 +56,15 @@ Read [references/writing-rules.md](references/writing-rules.md) for detailed exa
 - **`weekly`:** Read all matching `work-logs/daily/YYYY-MM-DD.md` files for that ISO week (Mon–Sun) plus any user-supplied files. Note any missing days transparently.
 - **`monthly`:** Read all matching `work-logs/daily/YYYY-MM-*.md` (and `work-logs/weekly/*.md` if present) for that month plus any user-supplied files. Note coverage (e.g., `อ้างอิงจากบันทึก 18 วันทำงาน`).
 
+#### Fallback When Daily/Weekly Logs Are Missing (`weekly` / `monthly`)
+- **If zero matching `work-logs/daily/*.md` (and zero `weekly/*.md` / user-supplied files) exist:** Do **NOT** generate an empty report or invent content. Stop and briefly ask the user which source(s) to use instead:
+  1. Read workspace files and git history (`git log`, modified files) for that period
+  2. Summarize from the current chat conversation
+  3. Wait for the user to provide/paste notes, chat logs, or files
+  4. Create a `daily` log first, then summarize into `weekly` / `monthly`
+- **If only partial logs exist (some days missing):** Either offer to supplement the missing days from workspace files/git history/current chat, or proceed while explicitly marking missing days as `"ยังไม่พบข้อมูล"`.
+- Always clearly label the actual source(s) used in the report's coverage line (`ความครอบคลุมข้อมูล`).
+
 ### Step 2 — Load the Matching Template
 Read the template for the selected mode before drafting:
 - `now` -> [templates/now.md](templates/now.md)
