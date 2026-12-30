@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สรุปงานประจำสัปดาห์ — ระบบจัดการคำสั่งซื้อออนไลน์ (ShopFlow)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 11mm 12mm 11mm 12mm;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Kanit", "Noto Sans Thai", "Leelawadee UI", "Tahoma", sans-serif;
+    font-size: 9.3pt;
+    line-height: 1.44;
+    color: #1e293b;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page-shell {
+    max-width: 190mm;
+    margin: 0 auto;
+  }
+
+  /* Executive Header */
+  .doc-header {
+    border-top: 4px solid #1d4ed8;
+    background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 14px 9px 14px;
+    border-radius: 6px 6px 0 0;
+    margin-bottom: 10px;
+  }
+
+  .mode-pill {
+    display: inline-block;
+    font-size: 7.4pt;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #1d4ed8;
+    background: #ffffff;
+    border: 1px solid #bfdbfe;
+    padding: 1px 8px;
+    border-radius: 999px;
+    margin-bottom: 5px;
+  }
+
+  .doc-title {
+    margin: 0;
+    font-size: 16pt;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.22;
+  }
+
+  .doc-subtitle {
+    margin: 3px 0 0 0;
+    font-size: 9.2pt;
+    color: #475569;
+  }
+
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px dashed #cbd5e1;
+    font-size: 8.3pt;
+    color: #334155;
+  }
+
+  .meta-chip strong {
+    color: #0f172a;
+  }
+
+  /* Headings */
+  h1 {
+    font-size: 13pt;
+    color: #0f172a;
+    margin: 12px 0 6px 0;
+    break-after: avoid;
+  }
+
+  h2 {
+    font-size: 10.8pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 11px 0 5px 0;
+    padding: 2px 0 2px 8px;
+    border-left: 3.5px solid #1d4ed8;
+    background: #f8fafc;
+    border-radius: 0 4px 4px 0;
+    break-after: avoid;
+  }
+
+  h3 {
+    font-size: 9.6pt;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 8px 0 4px 0;
+    break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 6px 0;
+  }
+
+  ul, ol {
+    margin: 3px 0 7px 0;
+    padding-left: 18px;
+  }
+
+  li {
+    margin-bottom: 2.5px;
+  }
+
+  li > ul, li > ol {
+    margin-top: 2px;
+    margin-bottom: 2px;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 9px 0;
+  }
+
+  a {
+    color: #1d4ed8;
+    text-decoration: none;
+  }
+
+  code {
+    font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+    font-size: 8.2pt;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 0.5px 4px;
+    border-radius: 3px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .code-block {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 7px 10px;
+    overflow-x: auto;
+    font-size: 8pt;
+    line-height: 1.4;
+    margin: 6px 0 8px 0;
+    break-inside: avoid;
+  }
+
+  .code-block code {
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+
+  /* Blockquotes & Callouts */
+  blockquote {
+    margin: 6px 0 8px 0;
+    padding: 7px 11px;
+    background: #eff6ff;
+    border-left: 3.5px solid #1d4ed8;
+    border-radius: 0 6px 6px 0;
+    color: #1e293b;
+    break-inside: avoid;
+  }
+
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+
+  .callout {
+    margin: 6px 0 8px 0;
+    padding: 7px 11px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    border-left-width: 4px;
+    break-inside: avoid;
+  }
+
+  .callout-title {
+    font-weight: 700;
+    font-size: 8.8pt;
+    margin-bottom: 2px;
+  }
+
+  .callout-important, .callout-note {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    border-left-color: #1d4ed8;
+  }
+  .callout-important .callout-title, .callout-note .callout-title {
+    color: #1d4ed8;
+  }
+
+  .callout-tip {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    border-left-color: #15803d;
+  }
+  .callout-tip .callout-title {
+    color: #15803d;
+  }
+
+  .callout-warning, .callout-caution {
+    background: #fffbeb;
+    border-color: #fde68a;
+    border-left-color: #d97706;
+  }
+  .callout-warning .callout-title, .callout-caution .callout-title {
+    color: #b45309;
+  }
+
+  /* Tables */
+  .table-wrap {
+    margin: 6px 0 9px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.4pt;
+    line-height: 1.38;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+
+  th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    padding: 5.5px 7px;
+    border-top: 1.5px solid #cbd5e1;
+    border-bottom: 1.5px solid #cbd5e1;
+    border-left: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+  }
+
+  td {
+    padding: 5px 7px;
+    border: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+
+  /* Status Badges */
+  .badge {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 7.7pt;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+
+  .badge-done {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #bbf7d0;
+  }
+
+  .badge-progress {
+    background: #dbeafe;
+    color: #1e40af;
+    border-color: #bfdbfe;
+  }
+
+  .badge-risk {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #fecaca;
+  }
+
+  .badge-planned {
+    background: #f1f5f9;
+    color: #475569;
+    border-color: #cbd5e1;
+  }
+
+  .tag-note {
+    display: inline-block;
+    font-size: 7.6pt;
+    font-weight: 700;
+    color: #9a3412;
+    background: #ffedd5;
+    border: 1px solid #fed7aa;
+    border-radius: 4px;
+    padding: 0 4px;
+  }
+
+  /* Task checkboxes */
+  .chk {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    margin-right: 5px;
+    font-size: 8pt;
+    vertical-align: middle;
+  }
+  .chk-done {
+    background: #16a34a;
+    color: #ffffff;
+  }
+  .chk-open {
+    border: 1px solid #94a3b8;
+    background: #ffffff;
+  }
+
+  /* Inline SVG Visual Container */
+  .svg-card {
+    margin: 7px 0 9px 0;
+    padding: 7px 9px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    text-align: center;
+    break-inside: avoid;
+  }
+
+  .svg-card svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .doc-footer {
+    margin-top: 10px;
+    padding-top: 5px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 7.4pt;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="doc-header">
+      <div class="mode-pill">WEEKLY SUMMARY • สรุปงานรายสัปดาห์</div>
+      <h1 class="doc-title">สรุปงานประจำสัปดาห์ — ระบบจัดการคำสั่งซื้อออนไลน์ (ShopFlow)</h1>
+      <p class="doc-subtitle">ภาพรวมความคืบหน้า ผลลัพธ์ต่อผู้ใช้งาน และจุดที่ต้องตัดสินใจ</p>
+      <div class="meta-strip"><span class="meta-chip"><strong>ช่วงเวลา:</strong> สัปดาห์ที่ 52 (29–30 ธันวาคม 2026)</span><span class="meta-chip"><strong>ผู้จัดทำ / ทีม:</strong> ทีมพัฒนาเว็บแอป (ข้อมูลสมมติสำหรับตัวอย่าง)</span><span class="meta-chip"><strong>วันที่สรุป:</strong> 2026-12-30</span></div>
+    </header>
+    <main>
+<div class="callout callout-important"><div class="callout-title">ภาพรวมใน 20 วินาที</div><div class="callout-body">ส่งมอบงานสำคัญขึ้นระบบจริงแล้ว <strong>2 เรื่อง</strong> (แก้คำนวณคูปองส่วนลด และส่งออกรายงาน CSV ให้ทีมบัญชี) ช่วยลดเวลาทำรายงานปิดรอบจาก ~45 นาที เหลือ &lt; 5 นาที และลดเวลาโหลดหน้าสรุปยอดขายเบื้องต้นลง <strong>72%</strong> (จาก 6.4 วิ เหลือ 1.8 วิ) • งานแจ้งเตือนออเดอร์ค้างจัดส่งยังรอทีมคลังสินค้ายืนยันช่องทางรับข้อความ</div></div>
+<h2>1. ภาพรวมความคืบหน้าแต่ละงาน (Workstream Progress)</h2>
+<div class="svg-card"><svg viewBox="0 0 720 188" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="กราฟความคืบหน้างานประจำสัปดาห์ที่ 52">
+  <defs>
+    <style>
+      .t-head { font-family: "Kanit", "Noto Sans Thai", "Leelawadee UI", "Tahoma", sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .t-lbl  { font-family: "Kanit", "Noto Sans Thai", "Leelawadee UI", "Tahoma", sans-serif; font-size: 11px; font-weight: 600; fill: #1e293b; }
+      .t-sub  { font-family: "Kanit", "Noto Sans Thai", "Leelawadee UI", "Tahoma", sans-serif; font-size: 9.5px; fill: #64748b; }
+      .t-pct  { font-family: "Kanit", "Noto Sans Thai", "Leelawadee UI", "Tahoma", sans-serif; font-size: 11px; font-weight: 700; fill: #0f172a; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="188" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="16" y="23" class="t-head">สถานะความคืบหน้า 4 งานหลัก — สัปดาห์ที่ 52 (ข้อมูลจากบันทึกวันที่ 29–30 ธ.ค. 2026)</text>
+
+  <!-- Row 1 -->
+  <text x="16" y="52" class="t-lbl">1. แก้คำนวณคูปองส่วนลด</text>
+  <text x="16" y="65" class="t-sub">ขึ้นระบบจริงแล้ว • ผ่าน 18 เคส</text>
+  <rect x="235" y="42" width="380" height="16" rx="8" fill="#e2e8f0"/>
+  <rect x="235" y="42" width="380" height="16" rx="8" fill="#16a34a"/>
+  <text x="628" y="54" class="t-pct">100% (เสร็จ)</text>
+
+  <!-- Row 2 -->
+  <text x="16" y="88" class="t-lbl">2. ส่งออกรายงาน CSV (บัญชี)</text>
+  <text x="16" y="101" class="t-sub">ผ่าน UAT • ลดเวลาทำงาน ~40 นาที/รอบ</text>
+  <rect x="235" y="78" width="380" height="16" rx="8" fill="#e2e8f0"/>
+  <rect x="235" y="78" width="380" height="16" rx="8" fill="#16a34a"/>
+  <text x="628" y="90" class="t-pct">100% (เสร็จ)</text>
+
+  <!-- Row 3 -->
+  <text x="16" y="124" class="t-lbl">3. ปรับความเร็วหน้าสรุปยอด</text>
+  <text x="16" y="137" class="t-sub">ลดเวลาโหลด 6.4 วิ → 1.8 วิ • เหลือทำ Cache</text>
+  <rect x="235" y="114" width="380" height="16" rx="8" fill="#e2e8f0"/>
+  <rect x="235" y="114" width="247" height="16" rx="8" fill="#2563eb"/>
+  <text x="628" y="126" class="t-pct">65% (กำลังทำ)</text>
+
+  <!-- Row 4 -->
+  <text x="16" y="160" class="t-lbl">4. แจ้งเตือนออเดอร์ค้าง &gt; 48 ชม.</text>
+  <text x="16" y="171" class="t-sub">สรุปข้อความแล้ว • รอเลือกช่องทางแจ้งเตือน</text>
+  <rect x="235" y="148" width="380" height="16" rx="8" fill="#e2e8f0"/>
+  <rect x="235" y="148" width="76" height="16" rx="8" fill="#d97706"/>
+  <text x="628" y="160" class="t-pct">20% (ติดปัญหา)</text>
+</svg></div>
+<h2>2. เปรียบเทียบผลลัพธ์ก่อน–หลัง และสถานะงานหลัก</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">หัวข้องาน</th><th style="text-align:left">ก่อนปรับปรุง</th><th style="text-align:left">หลังปรับปรุง / ผลลัพธ์ที่ได้</th><th style="text-align:center">สถานะ</th></tr></thead><tbody><tr><td style="text-align:left"><strong>คูปองส่วนลดหลายใบ</strong></td><td style="text-align:left">มีโอกาสคำนวณส่วนลดเกินราคาสินค้า</td><td style="text-align:left">จำกัดยอดสุทธิไม่ติดลบ ผ่านทดสอบ 18 เคส ขึ้นระบบจริงแล้ว</td><td style="text-align:center"><span class="badge badge-done">เสร็จแล้ว</span></td></tr><tr><td style="text-align:left"><strong>ส่งออกรายงาน CSV</strong></td><td style="text-align:left">ภาษาไทยเพี้ยนใน Excel ใช้เวลาจัดรูปแบบ ~45 นาที</td><td style="text-align:left">เปิดใน Excel อ่านไทยได้ทันที เพิ่มคอลัมน์ครบ ลดเวลาเหลือ &lt; 5 นาที</td><td style="text-align:center"><span class="badge badge-done">เสร็จแล้ว</span></td></tr><tr><td style="text-align:left"><strong>ความเร็วหน้าสรุปยอด</strong></td><td style="text-align:left">ดึงข้อมูลทั้งหมดในครั้งเดียว โหลดเฉลี่ย <strong>6.4 วินาที</strong></td><td style="text-align:left">กรองเริ่มต้น 30 วัน + เพิ่มดัชนี โหลดเหลือ <strong>1.8 วินาที</strong> (บนเครื่องทดสอบ)</td><td style="text-align:center"><span class="badge badge-progress">กำลังทำ</span></td></tr><tr><td style="text-align:left"><strong>แจ้งเตือนออเดอร์ค้าง</strong></td><td style="text-align:left">ทีมคลังสินค้าต้องเปิดไล่เช็กเองทุกเช้า</td><td style="text-align:left">สรุปรูปแบบข้อความแล้ว รอยืนยันช่องทางส่ง (อีเมล vs แชตกลุ่ม)</td><td style="text-align:center"><span class="badge badge-risk">ติดปัญหา</span></td></tr></tbody></table></div>
+<h2>3. จุดติดขัด ความเสี่ยง และสิ่งที่ต้องตัดสินใจ</h2>
+<ul><li><strong>รอการยืนยันช่องทางแจ้งเตือนจากทีมคลังสินค้า:</strong> ทำให้ยังเชื่อมต่อระบบส่งข้อความอัตโนมัติไม่ได้ <span class="tag-note">[ข้อเสนอแนะ/สมมติฐาน]</span> แนะนำให้เริ่มจากส่งเข้าแชตกลุ่มก่อนเพื่อให้ทีมเห็นทันที และค่อยเพิ่มอีเมลสรุปประจำวันในรอบถัดไป</li><li><strong>ข้อมูลทดสอบบน Staging ยังน้อยกว่าหน้างานจริง:</strong> ตัวเลขเวลาโหลด 1.8 วินาทีวัดจากเครื่องทดสอบ ยังต้องทดสอบซ้ำด้วยข้อมูลจำลอง 50,000 รายการก่อนเปิดใช้งานจริง</li><li><strong>ขอบเขตข้อมูลของสัปดาห์นี้:</strong> บันทึกงานวันที่ 31 ธ.ค. 2026 – 2 ม.ค. 2027 <strong>ยังไม่พบข้อมูล</strong> (อยู่ระหว่างวันหยุด/ยังไม่ถึงรอบบันทึก)</li></ul>
+<h2>4. แผนงานสัปดาห์ถัดไป</h2>
+<ol><li><strong>ปิดงานหน้าสรุปยอดขาย (ระยะที่ 2):</strong> เพิ่มระบบจำผลสรุปรายวัน (Cache) และทดสอบโหลดด้วยข้อมูลจำลอง 50,000 รายการ</li><li><strong>เริ่มเชื่อมต่อระบบแจ้งเตือนออเดอร์ค้างจัดส่ง:</strong> ทันทีที่ทีมคลังสินค้ายืนยันช่องทางรับแจ้งเตือน</li></ol>
+<h2>5. แหล่งข้อมูลอ้างอิง</h2>
+<ul><li>บันทึกงานรายวัน: <code>examples/sample-daily-2026-12-29.md</code>, <code>examples/sample-daily-2026-12-30.md</code></li></ul>
+    </main>
+    <footer class="doc-footer">
+      <span>Generated by work-summary-skill (render_pdf.py)</span>
+      <span>2026-12-30</span>
+    </footer>
+  </div>
+</body>
+</html>
