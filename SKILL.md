@@ -51,6 +51,14 @@ Read [references/writing-rules.md](references/writing-rules.md) for detailed exa
 
 ## 3. Execution Workflow
 
+### Step 0 — Clarify What's Missing (Only When Needed)
+Do **NOT** assume every summary is for an executive (`ผู้บริหาร`). Before drafting, check whether the user's message and `work-logs/README.md` already make the context clear. If anything important is unclear, ask **at most 2–3 short, sharp questions** (skip anything already known):
+1. **คนอ่าน / เป้าหมาย:** สรุปนี้เอาไว้ใช้เอง, ส่งหัวหน้า/Team Lead, ส่งต่อทีมเทคนิค, ส่งลูกค้า หรือส่งผู้บริหาร?
+2. **ลักษณะงาน & ขอบเขต:** งานนี้เป็นแนวไหน (เช่น แก้ปัญหา/Incident, พัฒนาฟีเจอร์, PoC/วิจัย, ส่งมอบโครงการ, งานประจำวัน) และครอบคลุมช่วงเวลา/โปรเจกต์ไหน?
+3. **จุดที่อยากเน้นหรือตัดออก:** มีอะไรที่ต้องเน้นเป็นพิเศษ (เช่น ผลลัพธ์, ปัญหาค้าง, ตัวเลข, วิธีทำ) หรือข้ามรายละเอียดส่วนไหนไหม?
+
+*(If the prompt and workspace already give enough context, skip asking and proceed directly.)*
+
 ### Step 1 — Gather Real Evidence
 - **Context first:** If `work-logs/README.md` exists, read it first to understand the project overview, current status, glossary, and existing log index before reading individual logs.
 - **`now` / `daily`:** Inspect only what the user points to or what was actually done in the workspace (e.g., `git status`, `git log` for the period, changed files, or user-pasted notes). Do not inspect `.env` or secret files.
@@ -103,4 +111,4 @@ python scripts/render_pdf.py work-logs/monthly/2026-12.md --output work-logs/mon
 
 ### Step 5 — Report Back to the User
 - Share the saved file path(s) (`.md` and, for weekly/monthly, `.pdf`).
-- Give a 2–3 bullet executive preview of the summary and call out any missing data (`ยังไม่พบข้อมูล`) or items needing user review.
+- Give a 2–3 bullet preview of the summary tailored to the target reader/work type and call out any missing data (`ยังไม่พบข้อมูล`) or items needing user review.
