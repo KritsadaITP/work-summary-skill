@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>สรุปงานประจำสัปดาห์ — ระบบจัดการคำสั่งซื้อออนไลน์ (ShopFlow)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   @page {
     size: A4 portrait;
@@ -17,7 +20,7 @@
   body {
     margin: 0;
     padding: 0;
-    font-family: "Kanit", "Noto Sans Thai", "Leelawadee UI", "Tahoma", sans-serif;
+    font-family: "Noto Sans Thai", "Leelawadee UI", "Segoe UI", sans-serif;
     font-size: 9.3pt;
     line-height: 1.44;
     color: #1e293b;
@@ -349,6 +352,7 @@
     height: auto;
     display: block;
     margin: 0 auto;
+    font-family: "Noto Sans Thai", "Leelawadee UI", "Segoe UI", sans-serif;
   }
 
   .doc-footer {
@@ -376,10 +380,10 @@
 <div class="svg-card"><svg viewBox="0 0 720 188" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="กราฟความคืบหน้างานประจำสัปดาห์ที่ 52">
   <defs>
     <style>
-      .t-head { font-family: "Kanit", "Noto Sans Thai", "Leelawadee UI", "Tahoma", sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; }
-      .t-lbl  { font-family: "Kanit", "Noto Sans Thai", "Leelawadee UI", "Tahoma", sans-serif; font-size: 11px; font-weight: 600; fill: #1e293b; }
-      .t-sub  { font-family: "Kanit", "Noto Sans Thai", "Leelawadee UI", "Tahoma", sans-serif; font-size: 9.5px; fill: #64748b; }
-      .t-pct  { font-family: "Kanit", "Noto Sans Thai", "Leelawadee UI", "Tahoma", sans-serif; font-size: 11px; font-weight: 700; fill: #0f172a; }
+      .t-head { font-family: 'Noto Sans Thai', sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .t-lbl  { font-family: 'Noto Sans Thai', sans-serif; font-size: 11px; font-weight: 600; fill: #1e293b; }
+      .t-sub  { font-family: 'Noto Sans Thai', sans-serif; font-size: 9.5px; fill: #64748b; }
+      .t-pct  { font-family: 'Noto Sans Thai', sans-serif; font-size: 11px; font-weight: 700; fill: #0f172a; }
     </style>
   </defs>
   <rect x="0" y="0" width="720" height="188" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
@@ -414,7 +418,7 @@
   <text x="628" y="160" class="t-pct">20% (ติดปัญหา)</text>
 </svg></div>
 <h2>2. เปรียบเทียบผลลัพธ์ก่อน–หลัง และสถานะงานหลัก</h2>
-<div class="table-wrap"><table><thead><tr><th style="text-align:left">หัวข้องาน</th><th style="text-align:left">ก่อนปรับปรุง</th><th style="text-align:left">หลังปรับปรุง / ผลลัพธ์ที่ได้</th><th style="text-align:center">สถานะ</th></tr></thead><tbody><tr><td style="text-align:left"><strong>คูปองส่วนลดหลายใบ</strong></td><td style="text-align:left">มีโอกาสคำนวณส่วนลดเกินราคาสินค้า</td><td style="text-align:left">จำกัดยอดสุทธิไม่ติดลบ ผ่านทดสอบ 18 เคส ขึ้นระบบจริงแล้ว</td><td style="text-align:center"><span class="badge badge-done">เสร็จแล้ว</span></td></tr><tr><td style="text-align:left"><strong>ส่งออกรายงาน CSV</strong></td><td style="text-align:left">ภาษาไทยเพี้ยนใน Excel ใช้เวลาจัดรูปแบบ ~45 นาที</td><td style="text-align:left">เปิดใน Excel อ่านไทยได้ทันที เพิ่มคอลัมน์ครบ ลดเวลาเหลือ &lt; 5 นาที</td><td style="text-align:center"><span class="badge badge-done">เสร็จแล้ว</span></td></tr><tr><td style="text-align:left"><strong>ความเร็วหน้าสรุปยอด</strong></td><td style="text-align:left">ดึงข้อมูลทั้งหมดในครั้งเดียว โหลดเฉลี่ย <strong>6.4 วินาที</strong></td><td style="text-align:left">กรองเริ่มต้น 30 วัน + เพิ่มดัชนี โหลดเหลือ <strong>1.8 วินาที</strong> (บนเครื่องทดสอบ)</td><td style="text-align:center"><span class="badge badge-progress">กำลังทำ</span></td></tr><tr><td style="text-align:left"><strong>แจ้งเตือนออเดอร์ค้าง</strong></td><td style="text-align:left">ทีมคลังสินค้าต้องเปิดไล่เช็กเองทุกเช้า</td><td style="text-align:left">สรุปรูปแบบข้อความแล้ว รอยืนยันช่องทางส่ง (อีเมล vs แชตกลุ่ม)</td><td style="text-align:center"><span class="badge badge-risk">ติดปัญหา</span></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">หัวข้องาน</th><th style="text-align:left">ก่อนปรับปรุง</th><th style="text-align:left">หลังปรับปรุง / ผลลัพธ์ที่ได้</th><th style="text-align:center">สถานะ</th></tr></thead><tbody><tr><td style="text-align:left"><strong>คูปองส่วนลดหลายใบ</strong></td><td style="text-align:left">มีโอกาสคำนวณส่วนลดเกินราคาสินค้า</td><td style="text-align:left">จำกัดยอดสุทธิไม่ติดลบ ผ่านทดสอบ 18 เคส ขึ้นระบบจริงแล้ว</td><td style="text-align:center"><span class="badge badge-done">เสร็จแล้ว</span></td></tr><tr><td style="text-align:left"><strong>ส่งออกรายงาน CSV</strong></td><td style="text-align:left">ภาษาไทยเพี้ยนใน Excel ใช้เวลาจัดรูปแบบ ~45 นาที</td><td style="text-align:left">เปิดใน Excel อ่านไทยได้ทันที เพิ่มคอลัมน์ครบ ลดเวลาเหลือ &lt; 5 นาที</td><td style="text-align:center"><span class="badge badge-done">เสร็จแล้ว</span></td></tr><tr><td style="text-align:left"><strong>ความเร็วหน้าสรุปยอด</strong></td><td style="text-align:left">ดึงข้อมูลทั้งหมดในครั้งเดียว โหลดเฉลี่ย <strong>6.4 วินาที</strong></td><td style="text-align:left">กรองเริ่มต้น 30 วัน + เพิ่มดัชนี โหลดเหลือ <strong>1.8 วินาที</strong> (บนเครื่องทดสอบ)</td><td style="text-align:center"><span class="badge badge-progress">กำลังทำ</span></td></tr><tr><td style="text-align:left"><strong>แจ้งเตือนออเดอร์ค้าง</strong></td><td style="text-align:left">ทีมคลังสินค้าต้องเปิดตรวจสอบเองทุกเช้า</td><td style="text-align:left">สรุปรูปแบบข้อความแล้ว รอยืนยันช่องทางส่ง (อีเมล vs แชตกลุ่ม)</td><td style="text-align:center"><span class="badge badge-risk">ติดปัญหา</span></td></tr></tbody></table></div>
 <h2>3. จุดติดขัด ความเสี่ยง และสิ่งที่ต้องตัดสินใจ</h2>
 <ul><li><strong>รอการยืนยันช่องทางแจ้งเตือนจากทีมคลังสินค้า:</strong> ทำให้ยังเชื่อมต่อระบบส่งข้อความอัตโนมัติไม่ได้ <span class="tag-note">[ข้อเสนอแนะ/สมมติฐาน]</span> แนะนำให้เริ่มจากส่งเข้าแชตกลุ่มก่อนเพื่อให้ทีมเห็นทันที และค่อยเพิ่มอีเมลสรุปประจำวันในรอบถัดไป</li><li><strong>ข้อมูลทดสอบบน Staging ยังน้อยกว่าหน้างานจริง:</strong> ตัวเลขเวลาโหลด 1.8 วินาทีวัดจากเครื่องทดสอบ ยังต้องทดสอบซ้ำด้วยข้อมูลจำลอง 50,000 รายการก่อนเปิดใช้งานจริง</li><li><strong>ขอบเขตข้อมูลของสัปดาห์นี้:</strong> บันทึกงานวันที่ 31 ธ.ค. 2026 – 2 ม.ค. 2027 <strong>ยังไม่พบข้อมูล</strong> (อยู่ระหว่างวันหยุด/ยังไม่ถึงรอบบันทึก)</li></ul>
 <h2>4. แผนงานสัปดาห์ถัดไป</h2>

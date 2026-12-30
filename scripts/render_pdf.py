@@ -468,6 +468,9 @@ def build_html_document(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   @page {{
     size: A4 portrait;
@@ -481,7 +484,7 @@ def build_html_document(
   body {{
     margin: 0;
     padding: 0;
-    font-family: "Kanit", "Noto Sans Thai", "Leelawadee UI", "Tahoma", sans-serif;
+    font-family: "Noto Sans Thai", "Leelawadee UI", "Segoe UI", sans-serif;
     font-size: 9.3pt;
     line-height: 1.44;
     color: #1e293b;
@@ -813,6 +816,7 @@ def build_html_document(
     height: auto;
     display: block;
     margin: 0 auto;
+    font-family: "Noto Sans Thai", "Leelawadee UI", "Segoe UI", sans-serif;
   }}
 
   .doc-footer {{
@@ -916,6 +920,7 @@ def render_html_to_pdf(browser_path: str, html_path: Path, pdf_path: Path) -> Tu
         "--disable-gpu",
         "--no-pdf-header-footer",
         "--allow-file-access-from-files",
+        "--virtual-time-budget=3000",
         f"--print-to-pdf={str(pdf_path.resolve())}",
         file_uri,
     ]

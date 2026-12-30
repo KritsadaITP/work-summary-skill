@@ -5,7 +5,7 @@ period: เดือน YYYY-MM
 author: <ชื่อผู้รายงาน หรือ ชื่อทีม>
 ---
 
-# สรุปงานรายเดือน — YYYY-MM
+# สรุปงานรายเดือน: YYYY-MM
 
 > **สรุปภาพรวม (Overview):** <3–4 บรรทัด สรุปผลลัพธ์สำคัญของทั้งเดือนให้ตรงกับลักษณะงานและคนอ่านจริง>
 > **แหล่งข้อมูลอ้างอิง:** รวบรวมจากบันทึกงานรายวัน X วัน และสรุปรายสัปดาห์ Y ฉบับ *(หากข้อมูลบางสัปดาห์ไม่ครบให้ระบุ "ยังไม่พบข้อมูล" อย่างชัดเจน)*
@@ -21,7 +21,7 @@ author: <ชื่อผู้รายงาน หรือ ชื่อที
 ## 2. ไทม์ไลน์ความคืบหน้าตลอดเดือน (Monthly Flow)
 
 <!-- แผนภาพ inline SVG แสดงภาพรวมรายสัปดาห์ในเดือน (ปรับข้อความตามข้อมูลจริงของแต่ละสัปดาห์) -->
-<svg viewBox="0 0 720 120" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Kanit', 'Noto Sans Thai', 'Leelawadee UI', sans-serif;">
+<svg viewBox="0 0 720 120" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Noto Sans Thai', 'Leelawadee UI', sans-serif;">
   <rect x="0" y="0" width="720" height="120" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
   <rect x="16" y="20" width="156" height="80" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
   <text x="94" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#1E40AF">สัปดาห์ที่ 1</text>

@@ -15,10 +15,10 @@ mode: weekly
 <svg viewBox="0 0 720 188" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="กราฟความคืบหน้างานประจำสัปดาห์ที่ 52">
   <defs>
     <style>
-      .t-head { font-family: "Kanit", "Noto Sans Thai", "Leelawadee UI", "Tahoma", sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; }
-      .t-lbl  { font-family: "Kanit", "Noto Sans Thai", "Leelawadee UI", "Tahoma", sans-serif; font-size: 11px; font-weight: 600; fill: #1e293b; }
-      .t-sub  { font-family: "Kanit", "Noto Sans Thai", "Leelawadee UI", "Tahoma", sans-serif; font-size: 9.5px; fill: #64748b; }
-      .t-pct  { font-family: "Kanit", "Noto Sans Thai", "Leelawadee UI", "Tahoma", sans-serif; font-size: 11px; font-weight: 700; fill: #0f172a; }
+      .t-head { font-family: 'Noto Sans Thai', sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .t-lbl  { font-family: 'Noto Sans Thai', sans-serif; font-size: 11px; font-weight: 600; fill: #1e293b; }
+      .t-sub  { font-family: 'Noto Sans Thai', sans-serif; font-size: 9.5px; fill: #64748b; }
+      .t-pct  { font-family: 'Noto Sans Thai', sans-serif; font-size: 11px; font-weight: 700; fill: #0f172a; }
     </style>
   </defs>
   <rect x="0" y="0" width="720" height="188" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
@@ -60,7 +60,7 @@ mode: weekly
 | **คูปองส่วนลดหลายใบ** | มีโอกาสคำนวณส่วนลดเกินราคาสินค้า | จำกัดยอดสุทธิไม่ติดลบ ผ่านทดสอบ 18 เคส ขึ้นระบบจริงแล้ว | เสร็จแล้ว |
 | **ส่งออกรายงาน CSV** | ภาษาไทยเพี้ยนใน Excel ใช้เวลาจัดรูปแบบ ~45 นาที | เปิดใน Excel อ่านไทยได้ทันที เพิ่มคอลัมน์ครบ ลดเวลาเหลือ < 5 นาที | เสร็จแล้ว |
 | **ความเร็วหน้าสรุปยอด** | ดึงข้อมูลทั้งหมดในครั้งเดียว โหลดเฉลี่ย **6.4 วินาที** | กรองเริ่มต้น 30 วัน + เพิ่มดัชนี โหลดเหลือ **1.8 วินาที** (บนเครื่องทดสอบ) | กำลังทำ |
-| **แจ้งเตือนออเดอร์ค้าง** | ทีมคลังสินค้าต้องเปิดไล่เช็กเองทุกเช้า | สรุปรูปแบบข้อความแล้ว รอยืนยันช่องทางส่ง (อีเมล vs แชตกลุ่ม) | ติดปัญหา |
+| **แจ้งเตือนออเดอร์ค้าง** | ทีมคลังสินค้าต้องเปิดตรวจสอบเองทุกเช้า | สรุปรูปแบบข้อความแล้ว รอยืนยันช่องทางส่ง (อีเมล vs แชตกลุ่ม) | ติดปัญหา |
 
 ## 3. จุดติดขัด ความเสี่ยง และสิ่งที่ต้องตัดสินใจ
 - **รอการยืนยันช่องทางแจ้งเตือนจากทีมคลังสินค้า:** ทำให้ยังเชื่อมต่อระบบส่งข้อความอัตโนมัติไม่ได้ [ข้อเสนอแนะ/สมมติฐาน] แนะนำให้เริ่มจากส่งเข้าแชตกลุ่มก่อนเพื่อให้ทีมเห็นทันที และค่อยเพิ่มอีเมลสรุปประจำวันในรอบถัดไป
