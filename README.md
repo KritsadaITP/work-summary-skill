@@ -29,9 +29,17 @@ Cross-AI Agent Skill สำหรับสรุปงานแบบ **กร�
 
 ## Installation (วิธีติดตั้ง)
 
-คุณสามารถติดตั้ง Skill นี้ได้ทั้งแบบ **Global** (ใช้ได้ทุกโปรเจกต์) หรือ **Project-level** (เฉพาะโปรเจกต์นั้น) โดยคัดลอกโฟลเดอร์หรือใช้ `git clone`
+### วิธีที่ง่ายที่สุด: สั่ง AI ติดตั้งให้ (1 บรรทัดจบ)
 
-> แทนที่ `<repo-url>` ด้วย URL ของ GitHub repository นี้ (เช่น `https://github.com/<your-org>/work-summary-skill.git`)
+ก๊อปข้อความนี้ไปวางในแชทของ **Antigravity**, **Gemini CLI**, **Claude Code** หรือ **OpenAI Codex** ได้เลย:
+
+```text
+ติดตั้ง skill นี้จาก https://github.com/KritsadaITP/work-summary-skill ให้หน่อย แล้วสรุปวิธีใช้งานสั้นๆ ให้ด้วย
+```
+
+### ติดตั้งเองผ่าน Terminal (เลือกตาม AI ที่ใช้)
+
+คุณสามารถติดตั้ง Skill นี้ได้ทั้งแบบ **Global** (ใช้ได้ทุกโปรเจกต์) หรือ **Project-level** (เฉพาะโปรเจกต์นั้น) โดยใช้ `git clone`
 
 ### 1. Antigravity / Gemini CLI
 
@@ -40,12 +48,12 @@ Cross-AI Agent Skill สำหรับสรุปงานแบบ **กร�
 
 **macOS / Linux:**
 ```bash
-git clone <repo-url> ~/.agents/skills/work-summary
+git clone https://github.com/KritsadaITP/work-summary-skill.git ~/.agents/skills/work-summary
 ```
 
 **Windows (PowerShell):**
 ```powershell
-git clone <repo-url> "$HOME\.agents\skills\work-summary"
+git clone https://github.com/KritsadaITP/work-summary-skill.git "$HOME\.agents\skills\work-summary"
 ```
 
 ### 2. Claude Code
@@ -55,12 +63,12 @@ git clone <repo-url> "$HOME\.agents\skills\work-summary"
 
 **macOS / Linux:**
 ```bash
-git clone <repo-url> ~/.claude/skills/work-summary
+git clone https://github.com/KritsadaITP/work-summary-skill.git ~/.claude/skills/work-summary
 ```
 
 **Windows (PowerShell):**
 ```powershell
-git clone <repo-url> "$HOME\.claude\skills\work-summary"
+git clone https://github.com/KritsadaITP/work-summary-skill.git "$HOME\.claude\skills\work-summary"
 ```
 
 ### 3. OpenAI Codex
@@ -70,12 +78,12 @@ git clone <repo-url> "$HOME\.claude\skills\work-summary"
 
 **macOS / Linux:**
 ```bash
-git clone <repo-url> ~/.codex/skills/work-summary
+git clone https://github.com/KritsadaITP/work-summary-skill.git ~/.codex/skills/work-summary
 ```
 
 **Windows (PowerShell):**
 ```powershell
-git clone <repo-url> "$HOME\.codex\skills\work-summary"
+git clone https://github.com/KritsadaITP/work-summary-skill.git "$HOME\.codex\skills\work-summary"
 ```
 
 ### 4. Web Chat (ChatGPT / Claude Web / Gemini Web)
