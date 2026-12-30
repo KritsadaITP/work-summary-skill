@@ -155,7 +155,8 @@ work-summary-skill/
 │   ├── now.md                        # เทมเพลตสรุปงานตอนนี้ (.md)
 │   ├── daily.md                      # เทมเพลตสรุปงานรายวัน (.md)
 │   ├── weekly.md                     # เทมเพลตสรุปงานรายสัปดาห์ (.md + PDF)
-│   └── monthly.md                    # เทมเพลตสรุปงานรายเดือน (.md + PDF)
+│   ├── monthly.md                    # เทมเพลตสรุปงานรายเดือน (.md + PDF)
+│   └── work-logs-readme.md           # เทมเพลต README/สารบัญรวมบริบทสำหรับ work-logs/ (เดือน → สัปดาห์ → วัน)
 ├── references/
 │   └── writing-rules.md              # กฎการเขียนภาษาคนทั่วไป, การใช้ภาพ/ตาราง, Zero Fabrication และความปลอดภัย
 ├── scripts/

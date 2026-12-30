@@ -52,6 +52,7 @@ Read [references/writing-rules.md](references/writing-rules.md) for detailed exa
 ## 3. Execution Workflow
 
 ### Step 1 — Gather Real Evidence
+- **Context first:** If `work-logs/README.md` exists, read it first to understand the project overview, current status, glossary, and existing log index before reading individual logs.
 - **`now` / `daily`:** Inspect only what the user points to or what was actually done in the workspace (e.g., `git status`, `git log` for the period, changed files, or user-pasted notes). Do not inspect `.env` or secret files.
 - **`weekly`:** Read all matching `work-logs/daily/YYYY-MM-DD.md` files for that ISO week (Mon–Sun) plus any user-supplied files. Note any missing days transparently.
 - **`monthly`:** Read all matching `work-logs/daily/YYYY-MM-*.md` (and `work-logs/weekly/*.md` if present) for that month plus any user-supplied files. Note coverage (e.g., `อ้างอิงจากบันทึก 18 วันทำงาน`).
@@ -71,12 +72,14 @@ Read the template for the selected mode before drafting:
 - `daily` -> [templates/daily.md](templates/daily.md)
 - `weekly` -> [templates/weekly.md](templates/weekly.md)
 - `monthly` -> [templates/monthly.md](templates/monthly.md)
+- `work-logs/README.md` (if creating for the first time) -> [templates/work-logs-readme.md](templates/work-logs-readme.md)
 
 ### Step 3 — Draft & Save the Markdown Report
 - Fill the template using only verified facts.
 - Use YAML frontmatter (`title`, `subtitle`, `period`, `author`) on `weekly` and `monthly` files so the PDF renderer formats the report header cleanly.
 - If a visual flow, timeline, or progress summary makes the report easier to scan, include a clean, self-contained inline `<svg viewBox="0 0 720 150" ...>...</svg>` block (readable Thai font family, high contrast, no overlapping text).
 - Save the `.md` file to its target path under `work-logs/<mode>/`.
+- Update `work-logs/README.md` (create from [templates/work-logs-readme.md](templates/work-logs-readme.md) if missing): refresh **Current Status** when relevant, and add/update a 1-line entry under the hierarchical **Month → Week → Day** index (plus latest `now/` link if applicable) with relative markdown links to the saved `.md` / `.pdf` files.
 
 ### Step 4 — Render PDF (`weekly` and `monthly` ONLY)
 Do NOT generate PDFs for `now` or `daily` unless the user explicitly asks.
